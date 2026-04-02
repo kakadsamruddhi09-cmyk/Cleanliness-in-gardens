@@ -1,0 +1,645 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>GreenHeart Gardens | Cleanliness & Care</title>
+  <!-- Google Fonts & simple fontawesome-like via Font Awesome CDN (free icons) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', 'Poppins', system-ui, -apple-system, 'Roboto', sans-serif;
+      min-height: 100vh;
+      background: #1a3f2c;  /* fallback earthy green */
+      position: relative;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 2rem 1rem;
+    }
+
+    /* Background Image with overlay for better text readability */
+    .bg-image {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: -2;
+      background-image: url('https://images.pexels.com/photos/259510/pexels-photo-259510.jpeg?auto=compress&cs=tinysrgb&w=1600');
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      filter: brightness(0.75);
+    }
+
+    /* Dark gradient overlay to make content pop */
+    .bg-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(135deg, rgba(30, 55, 35, 0.75) 0%, rgba(15, 35, 20, 0.85) 100%);
+      z-index: -1;
+    }
+
+    /* main card container */
+    .main-container {
+      max-width: 1300px;
+      width: 100%;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(2px);
+      border-radius: 2rem;
+      overflow: hidden;
+      box-shadow: 0 25px 45px rgba(0, 0, 0, 0.3), 0 0 0 1px rgba(210, 245, 170, 0.3);
+      transition: all 0.2s ease;
+    }
+
+    /* awareness hero section */
+    .awareness-hero {
+      background: #2d6a4fcc;
+      background: linear-gradient(125deg, #2b5e3b, #1b4d2e);
+      padding: 2rem 2rem 1.8rem;
+      text-align: center;
+      color: white;
+      border-bottom: 5px solid #f4c542;
+    }
+
+    .awareness-hero h1 {
+      font-size: 2.6rem;
+      letter-spacing: -0.5px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .awareness-hero h1 i {
+      background: #f4c542;
+      color: #2d5e2c;
+      border-radius: 50%;
+      padding: 10px;
+      font-size: 1.8rem;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+    }
+
+    .awareness-hero p {
+      font-size: 1.25rem;
+      max-width: 800px;
+      margin: 1rem auto 0.5rem;
+      font-weight: 500;
+      line-height: 1.4;
+    }
+
+    .awareness-stats {
+      display: flex;
+      justify-content: center;
+      gap: 2rem;
+      margin-top: 1.2rem;
+      flex-wrap: wrap;
+    }
+
+    .stat-badge {
+      background: rgba(255,255,240,0.2);
+      backdrop-filter: blur(4px);
+      padding: 0.4rem 1rem;
+      border-radius: 40px;
+      font-size: 0.9rem;
+      font-weight: 500;
+    }
+
+    /* key awareness cards */
+    .awareness-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.8rem;
+      justify-content: center;
+      padding: 2rem 2rem 1rem;
+      background: #fef9e8;
+    }
+
+    .aware-card {
+      background: white;
+      border-radius: 1.5rem;
+      padding: 1.4rem;
+      flex: 1;
+      min-width: 200px;
+      max-width: 260px;
+      text-align: center;
+      box-shadow: 0 8px 18px rgba(0,0,0,0.05);
+      transition: transform 0.2s;
+      border: 1px solid #dde6d5;
+    }
+
+    .aware-card:hover {
+      transform: translateY(-6px);
+    }
+
+    .aware-card i {
+      font-size: 2.5rem;
+      background: #eaf7e6;
+      padding: 12px;
+      border-radius: 60px;
+      color: #2b6e3c;
+      margin-bottom: 1rem;
+    }
+
+    .aware-card h3 {
+      font-size: 1.35rem;
+      color: #1e4620;
+      margin: 0.5rem 0;
+    }
+
+    .aware-card p {
+      color: #3b5c3a;
+      font-size: 0.9rem;
+      line-height: 1.4;
+    }
+
+    /* two column layout: complaint + share */
+    .action-section {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+      padding: 1.8rem 2rem 2rem;
+      background: #ffffffea;
+      border-top: 1px solid #d4e2c6;
+    }
+
+    .complaint-box {
+      flex: 2;
+      min-width: 260px;
+      background: #f9fff7;
+      border-radius: 1.5rem;
+      padding: 1.4rem;
+      box-shadow: 0 8px 20px rgba(60, 80, 30, 0.08);
+      border: 1px solid #cfe3c1;
+    }
+
+    .share-section {
+      flex: 1.2;
+      min-width: 240px;
+      background: #fefbf0;
+      border-radius: 1.5rem;
+      padding: 1.4rem;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.05);
+      border: 1px solid #f0e2bc;
+    }
+
+    .section-title {
+      font-size: 1.5rem;
+      font-weight: 700;
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      border-left: 6px solid #f4c542;
+      padding-left: 0.8rem;
+      color: #2b5230;
+    }
+
+    .complaint-form .form-group {
+      margin-bottom: 1.2rem;
+    }
+
+    .complaint-form label {
+      display: block;
+      font-weight: 600;
+      color: #2b4b2a;
+      margin-bottom: 0.4rem;
+    }
+
+    .complaint-form input, 
+    .complaint-form textarea, 
+    .complaint-form select {
+      width: 100%;
+      padding: 0.7rem 1rem;
+      border-radius: 1rem;
+      border: 1px solid #c2d6b5;
+      background: white;
+      font-family: inherit;
+      transition: 0.2s;
+    }
+
+    .complaint-form input:focus, 
+    .complaint-form textarea:focus, 
+    .complaint-form select:focus {
+      outline: none;
+      border-color: #f4b942;
+      box-shadow: 0 0 0 3px rgba(244, 185, 66, 0.2);
+    }
+
+    .btn-primary {
+      background: #2c7840;
+      border: none;
+      padding: 0.8rem 1.2rem;
+      border-radius: 2rem;
+      color: white;
+      font-weight: bold;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: 0.2s;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      width: 100%;
+      justify-content: center;
+    }
+
+    .btn-primary:hover {
+      background: #1f5a31;
+      transform: scale(0.98);
+    }
+
+    .feedback-message {
+      margin-top: 1rem;
+      padding: 0.5rem;
+      border-radius: 1rem;
+      text-align: center;
+      font-size: 0.85rem;
+      font-weight: 500;
+      background: #e9f5e3;
+      color: #2b6e2f;
+    }
+
+    /* share options styling */
+    .share-buttons {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      margin: 1rem 0 1rem;
+    }
+
+    .share-btn {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: white;
+      padding: 0.8rem 1rem;
+      border-radius: 3rem;
+      border: 1px solid #e2dbbc;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+      color: #2c4b2c;
+    }
+
+    .share-btn i {
+      font-size: 1.4rem;
+      width: 28px;
+      text-align: center;
+    }
+
+    .share-btn:hover {
+      background: #f0f7ea;
+      border-color: #c7b56a;
+      transform: translateX(4px);
+    }
+
+    .share-link-area {
+      margin-top: 1rem;
+      background: #edf3e6;
+      border-radius: 1rem;
+      padding: 0.5rem;
+      display: flex;
+      gap: 0.5rem;
+      align-items: center;
+    }
+
+    .share-link-area input {
+      flex: 1;
+      background: white;
+      border: none;
+      padding: 0.5rem 0.8rem;
+      border-radius: 2rem;
+      font-size: 0.8rem;
+      border: 1px solid #cfdeb9;
+    }
+
+    .copy-btn {
+      background: #4d774e;
+      border: none;
+      padding: 0.4rem 1rem;
+      border-radius: 2rem;
+      color: white;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    /* complaint list (mock preview) */
+    .recent-complaints {
+      margin-top: 1.5rem;
+      padding-top: 0.8rem;
+      border-top: 1px dashed #caddb5;
+      font-size: 0.8rem;
+      color: #4e6b3e;
+    }
+
+    .complaint-item {
+      background: #f3f9ec;
+      border-radius: 1rem;
+      padding: 0.5rem 0.8rem;
+      margin-top: 0.5rem;
+    }
+
+    footer {
+      text-align: center;
+      padding: 1rem;
+      background: #e7f0de;
+      color: #3b5836;
+      font-size: 0.8rem;
+    }
+
+    @media (max-width: 700px) {
+      .awareness-hero h1 { font-size: 1.8rem; }
+      .awareness-grid { padding: 1rem; }
+      .action-section { padding: 1.2rem; }
+      .section-title { font-size: 1.3rem; }
+    }
+  </style>
+</head>
+<body>
+<div class="bg-image"></div>
+<div class="bg-overlay"></div>
+
+<div class="main-container">
+  <!-- Awareness Hero Section -->
+  <div class="awareness-hero">
+    <h1>
+      <i class="fas fa-leaf"></i> 
+      Cleanliness in Gardens
+      <i class="fas fa-seedling"></i>
+    </h1>
+    <p>🌿 A clean garden is a thriving paradise — for people, plants, and wildlife. Let’s protect our green havens together! 🌼</p>
+    <div class="awareness-stats">
+      <span class="stat-badge"><i class="fas fa-trash-alt"></i> 40% less waste with community care</span>
+      <span class="stat-badge"><i class="fas fa-hand-sparkles"></i> 1kg litter = 10sqm healthier soil</span>
+      <span class="stat-badge"><i class="fas fa-bird"></i> +65% biodiversity in clean gardens</span>
+    </div>
+  </div>
+
+  <!-- Awareness Cards (tips & facts) -->
+  <div class="awareness-grid">
+    <div class="aware-card">
+      <i class="fas fa-recycle"></i>
+      <h3>Segregate Waste</h3>
+      <p>Use separate bins for organic & plastic waste. Compost leaves & grass clippings.</p>
+    </div>
+    <div class="aware-card">
+      <i class="fas fa-water"></i>
+      <h3>Avoid Littering</h3>
+      <p>Plastic bags & bottles harm soil & animals. Always carry waste back.</p>
+    </div>
+    <div class="aware-card">
+      <i class="fas fa-hand-holding-heart"></i>
+      <h3>Adopt a Spot</h3>
+      <p>Volunteer to maintain a garden corner, report illegal dumping instantly.</p>
+    </div>
+    <div class="aware-card">
+      <i class="fas fa-seedling"></i>
+      <h3>Green Manners</h3>
+      <p>Don't pluck flowers, stay on paths. A clean garden inspires everyone.</p>
+    </div>
+  </div>
+
+  <!-- Complaint Box + Share Options -->
+  <div class="action-section">
+    <!-- COMPLAINT BOX -->
+    <div class="complaint-box">
+      <div class="section-title">
+        <i class="fas fa-bullhorn"></i> 
+        Complaint Box · Report uncleanliness
+      </div>
+      <form id="complaintForm" class="complaint-form">
+        <div class="form-group">
+          <label for="fullname"><i class="far fa-user"></i> Your Name</label>
+          <input type="text" id="fullname" placeholder="e.g., Priya Sharma" required>
+        </div>
+        <div class="form-group">
+          <label for="gardenLocation"><i class="fas fa-map-marker-alt"></i> Garden / Park Name</label>
+          <input type="text" id="gardenLocation" placeholder="e.g., Green Valley Park, Lotus Garden" required>
+        </div>
+        <div class="form-group">
+          <label for="issueType"><i class="fas fa-exclamation-triangle"></i> Issue Category</label>
+          <select id="issueType">
+            <option value="Litter & Trash">🗑️ Litter & Trash overflow</option>
+            <option value="Plastic Waste">🥤 Plastic Waste scattered</option>
+            <option value="Broken Benches/Facilities">🪑 Broken infrastructure</option>
+            <option value="Illegal Dumping">🚛 Illegal dumping / Debris</option>
+            <option value="Dirty Water Bodies">💧 Stagnant / polluted water</option>
+            <option value="Other">📝 Other cleanliness issue</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="description"><i class="fas fa-edit"></i> Description of Problem</label>
+          <textarea id="description" rows="3" placeholder="Describe the unclean area, waste type, location details..."></textarea>
+        </div>
+        <button type="submit" class="btn-primary"><i class="fas fa-paper-plane"></i> Submit Complaint</button>
+        <div id="complaintFeedback" class="feedback-message" style="display: none;"></div>
+      </form>
+      <!-- Live preview of recent complaints (demo) -->
+      <div class="recent-complaints">
+        <i class="fas fa-clock"></i> <strong>Recent awareness reports:</strong>
+        <div id="complaintPreviewList">
+          <div class="complaint-item">🌳 "Plastic bags near rose garden" — reported 2h ago</div>
+          <div class="complaint-item">🍂 "Compost bin overflowing" — reported yesterday</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SHARE SECTION -->
+    <div class="share-section">
+      <div class="section-title">
+        <i class="fas fa-share-alt"></i> 
+        Spread Garden Love
+      </div>
+      <p style="margin-bottom: 0.8rem; font-size: 0.9rem;">✨ Inspire others to keep gardens clean. Share this campaign!</p>
+      <div class="share-buttons">
+        <div class="share-btn" id="shareWhatsApp">
+          <i class="fab fa-whatsapp" style="color:#25D366;"></i> Share on WhatsApp
+        </div>
+        <div class="share-btn" id="shareTwitter">
+          <i class="fab fa-twitter" style="color:#1DA1F2;"></i> Share on X (Twitter)
+        </div>
+        <div class="share-btn" id="shareFacebook">
+          <i class="fab fa-facebook" style="color:#4267B2;"></i> Share on Facebook
+        </div>
+        <div class="share-btn" id="shareNative">
+          <i class="fas fa-share-alt"></i> Share via ... (native)
+        </div>
+      </div>
+      <div class="share-link-area">
+        <input type="text" id="sharePageLink" value="https://greenheart.campaign/clean-gardens" readonly>
+        <button id="copyLinkBtn" class="copy-btn"><i class="fas fa-copy"></i> Copy</button>
+      </div>
+      <div id="copyFeedback" style="font-size:0.7rem; margin-top: 0.4rem; color:#4f7a3b;"></div>
+    </div>
+  </div>
+  <footer>
+    🌱 <strong>Every action counts</strong> — keep gardens pristine, report issues, and share the message. Together for greener & cleaner public spaces.
+  </footer>
+</div>
+
+<script>
+  (function() {
+    // DOM elements
+    const complaintForm = document.getElementById('complaintForm');
+    const complaintFeedback = document.getElementById('complaintFeedback');
+    const fullnameInput = document.getElementById('fullname');
+    const gardenLocationInput = document.getElementById('gardenLocation');
+    const issueTypeSelect = document.getElementById('issueType');
+    const descriptionTextarea = document.getElementById('description');
+    const previewListDiv = document.getElementById('complaintPreviewList');
+
+    // Helper: show feedback message (auto-hide after 3 sec)
+    function showFeedback(message, isError = false) {
+      complaintFeedback.textContent = message;
+      complaintFeedback.style.display = 'block';
+      complaintFeedback.style.backgroundColor = isError ? '#ffe1df' : '#e0f2df';
+      complaintFeedback.style.color = isError ? '#b33' : '#2a6b2f';
+      setTimeout(() => {
+        complaintFeedback.style.display = 'none';
+      }, 4000);
+    }
+
+    // Add new complaint item to recent preview (client-side demo)
+    function addComplaintToPreview(name, garden, issue, desc) {
+      const shortDesc = desc.length > 55 ? desc.substring(0, 52) + '...' : desc;
+      const newItem = document.createElement('div');
+      newItem.className = 'complaint-item';
+      const time = new Date().toLocaleTimeString([], { hour: '2-digit', minute:'2-digit' });
+      newItem.innerHTML = `<i class="fas fa-leaf"></i> <strong>${garden}</strong> — ${issue} : "${shortDesc}" — reported by ${name} at ${time}`;
+      previewListDiv.prepend(newItem);
+      // keep only latest 5 items for simplicity
+      while (previewListDiv.children.length > 5) {
+        previewListDiv.removeChild(previewListDiv.lastChild);
+      }
+    }
+
+    // Submit complaint handler
+    complaintForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = fullnameInput.value.trim();
+      const garden = gardenLocationInput.value.trim();
+      const issue = issueTypeSelect.options[issueTypeSelect.selectedIndex]?.text.split(' ').slice(1).join(' ') || issueTypeSelect.value;
+      const description = descriptionTextarea.value.trim();
+
+      if (!name || !garden) {
+        showFeedback('❌ Please provide your name and garden location.', true);
+        return;
+      }
+      if (!description) {
+        showFeedback('📝 Please describe the cleanliness issue briefly.', true);
+        return;
+      }
+
+      // Simulate storing complaint (frontend demo)
+      const complaintData = { name, garden, issue, description, timestamp: new Date() };
+      console.log('Complaint lodged:', complaintData);
+      
+      // Show success feedback
+      showFeedback(`✅ Thank you ${name}! Your complaint about "${issue}" in ${garden} has been recorded. Concerned authorities will be notified.`, false);
+      
+      // Add to recent preview
+      addComplaintToPreview(name, garden, issue, description);
+      
+      // Optionally reset form fields but keep name for convenience? Clear description but keep location? Let's reset description & location maybe but not name for better UX.
+      descriptionTextarea.value = '';
+      gardenLocationInput.value = '';   // optional, many users might submit multiple? But we can reset location to avoid duplicate
+      fullnameInput.value = '';          // Reset name for privacy / next complaint
+      // reset issue selector to default but no need forced
+      // small extra: focus on name for next
+      fullnameInput.focus();
+    });
+
+    // ----- SHARE FUNCTIONALITY (Dynamic & native)
+    const pageTitle = "🌿 Cleanliness in Gardens – Join the Movement!";
+    const pageDesc = "Keep gardens clean & beautiful! Report issues, spread awareness, and inspire your community. #CleanGardens #GreenFuture";
+    const shareUrl = encodeURIComponent(window.location.href);
+    const shareText = encodeURIComponent(pageTitle + " – " + pageDesc);
+
+    // share via whatsapp
+    document.getElementById('shareWhatsApp').addEventListener('click', () => {
+      const whatsappUrl = `https://wa.me/?text=${shareText}%20${encodeURIComponent(window.location.href)}`;
+      window.open(whatsappUrl, '_blank');
+    });
+    // share twitter
+    document.getElementById('shareTwitter').addEventListener('click', () => {
+      const twitterUrl = `https://twitter.com/intent/tweet?text=${shareText}&url=${encodeURIComponent(window.location.href)}&hashtags=CleanGardens,GardenLove`;
+      window.open(twitterUrl, '_blank');
+    });
+    // share facebook
+    document.getElementById('shareFacebook').addEventListener('click', () => {
+      const fbUrl = `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(window.location.href)}`;
+      window.open(fbUrl, '_blank');
+    });
+    // Native share (Web Share API)
+    const nativeShareBtn = document.getElementById('shareNative');
+    if (navigator.share) {
+      nativeShareBtn.addEventListener('click', async () => {
+        try {
+          await navigator.share({
+            title: pageTitle,
+            text: pageDesc,
+            url: window.location.href,
+          });
+        } catch (err) {
+          console.log('Share canceled or error:', err);
+          alert('Sharing cancelled or not allowed.');
+        }
+      });
+    } else {
+      nativeShareBtn.style.opacity = '0.6';
+      nativeShareBtn.style.cursor = 'default';
+      nativeShareBtn.title = 'Web Share API not supported on this browser. Use copy link.';
+      nativeShareBtn.addEventListener('click', () => {
+        alert('Your browser does not support native sharing. Please copy the link manually.');
+      });
+    }
+
+    // Copy link functionality
+    const copyBtn = document.getElementById('copyLinkBtn');
+    const linkInput = document.getElementById('sharePageLink');
+    const copyFeedbackSpan = document.getElementById('copyFeedback');
+    
+    copyBtn.addEventListener('click', async () => {
+      const currentLink = window.location.href;
+      linkInput.value = currentLink;
+      try {
+        await navigator.clipboard.writeText(currentLink);
+        copyFeedbackSpan.innerHTML = '<i class="fas fa-check-circle"></i> Link copied to clipboard! Share the garden awareness.';
+        setTimeout(() => { copyFeedbackSpan.innerHTML = ''; }, 2000);
+      } catch (err) {
+        // fallback
+        linkInput.select();
+        document.execCommand('copy');
+        copyFeedbackSpan.innerHTML = '<i class="fas fa-check"></i> Copied (manual). Share the message!';
+        setTimeout(() => { copyFeedbackSpan.innerHTML = ''; }, 2000);
+      }
+    });
+    
+    // update the share link input to current url on load
+    linkInput.value = window.location.href;
+
+    // Optional: Show some extra garden inspiration message
+    const hero = document.querySelector('.awareness-hero');
+    if(hero) {
+      const inspireMsg = document.createElement('div');
+      inspireMsg.style.marginTop = '0.8rem';
+      inspireMsg.style.fontSize = '0.85rem';
+      inspireMsg.innerHTML = '🏆 "A garden is a reflection of our care — let cleanliness bloom!"';
+      inspireMsg.style.fontStyle = 'italic';
+      hero.appendChild(inspireMsg);
+    }
+  })();
+</script>
+</body>
+</html>
